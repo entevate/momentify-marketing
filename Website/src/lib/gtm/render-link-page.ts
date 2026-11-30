@@ -245,7 +245,7 @@ a{color:inherit;text-decoration:none}
 .bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .bgscrim{position:fixed;inset:0;z-index:-1}
 .glow{position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 50% at 0% 0%, rgba(0,187,165,0.30), transparent 60%),radial-gradient(80% 55% at 100% 100%, ${hexToRgba(accent, 0.28)}, transparent 62%)}
-.wrap{max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px;position:relative}
+.wrap{max-width:480px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px;position:relative}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logowrap{display:flex;align-items:center}
 .logo{flex:none}
@@ -255,32 +255,32 @@ a{color:inherit;text-decoration:none}
 .feat{width:100%;border-radius:14px;overflow:hidden;background:rgba(255,255,255,0.05);box-shadow:0 12px 40px rgba(0,0,0,0.45)}
 .feat video,.feat img{width:100%;display:block}
 .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.2)}
-.hero{margin-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hero{margin-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:500;color:#0CF4DF;padding:5px 10px;border-radius:999px;background:rgba(12,244,223,0.08);border:1px solid rgba(12,244,223,0.25)}
 .pill i{width:6px;height:6px;border-radius:50%;background:#0CF4DF;box-shadow:0 0 8px #0CF4DF}
-.headline{font-weight:500;font-size:30px;line-height:1.08;letter-spacing:-0.025em;text-wrap:balance}
+.headline{font-weight:500;font-size:clamp(22px,7.2vw,32px);line-height:1.1;letter-spacing:-0.025em;text-wrap:balance}
 .headline em{font-style:normal;background:linear-gradient(135deg,#0CF4DF,#254FE5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bio{font-weight:300;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,0.68);text-wrap:pretty}
+.bio{font-weight:300;font-size:15px;line-height:1.55;color:rgba(255,255,255,0.68);text-wrap:pretty}
 .card{display:flex;border-radius:14px;background:rgba(10,24,72,0.55);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color .15s ease,background .15s ease,transform .15s ease}
 .card:hover{border-color:rgba(255,255,255,0.26);background:rgba(16,34,96,0.62);transform:translateY(-1px)}
 .card:focus-visible,.ib:focus-visible,.foot:focus-visible{outline:2px solid #0CF4DF;outline-offset:2px}
-.chip{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px}
+.chip{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px}
 .chip-grad{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#00BBA5,#1A56DB);color:#fff}
-.t-tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.t-tx b{font-weight:500;font-size:13.5px;line-height:1.25}
-.t-note{font-weight:300;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,0.62);text-wrap:balance}
+.t-tx{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.t-tx b{font-weight:500;font-size:14px;line-height:1.25;text-wrap:balance}
+.t-note{font-weight:300;font-size:12px;line-height:1.45;color:rgba(255,255,255,0.62);text-wrap:balance}
 .go{flex:none;color:rgba(255,255,255,0.45);display:inline-flex}
-.demo{align-items:center;gap:12px;padding:14px;background:linear-gradient(135deg,rgba(0,187,165,0.28),rgba(26,86,219,0.32));border-color:rgba(12,244,223,0.35)}
+.demo{align-items:center;gap:14px;padding:18px 16px;background:linear-gradient(135deg,rgba(0,187,165,0.28),rgba(26,86,219,0.32));border-color:rgba(12,244,223,0.35)}
 .demo .t-tx b{font-size:15px}
 .demo .go{color:rgba(255,255,255,0.75)}
-.lab{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#00BBA5;margin:6px 2px -4px}
+.lab{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#00BBA5;margin:10px 2px -6px}
 .lab::after{content:"";flex:1;height:1px;background:rgba(255,255,255,0.12)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tile{position:relative;flex-direction:column;gap:10px;padding:13px 13px 14px}
-.tile .go{position:absolute;right:11px;top:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;flex-direction:column;gap:14px;padding:16px 15px 17px}
+.tile .go{position:absolute;right:13px;top:16px}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center}
 .tile.wide .go{position:static}
-.dots{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:16px}
 .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.25)}
 .dots i:first-child{width:14px;border-radius:3px;background:#0CF4DF}
 .foot{align-self:center;font-size:11.5px;letter-spacing:0.04em;color:rgba(255,255,255,0.5)}
@@ -288,7 +288,8 @@ a{color:inherit;text-decoration:none}
 .rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion: reduce){.bgv{display:none}.rise{animation:none}.card:hover{transform:none}}
-@media (max-width:360px){.headline{font-size:26px}.grid{grid-template-columns:1fr}.tile.wide{flex-direction:column;align-items:flex-start}.tile.wide .go{position:absolute}}
+@media (max-width:375px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.grid{gap:10px}.tile{padding:14px 12px 15px}.t-note{font-size:11.5px}}
+@media (max-width:329px){.grid{grid-template-columns:1fr}.tile.wide{flex-direction:column;align-items:flex-start}.tile.wide .go{position:absolute}}
 </style></head><body>
 ${config.background?.enabled && config.background.url ? backgroundLayer(config, accent) : `<div class="glow"></div>`}
 <main class="wrap">
@@ -297,7 +298,7 @@ ${featuredEmbed(config)}
 ${avatar}
 <div class="hero rise">${h.tagline ? `<span class="pill"><i></i>${escapeHtml(h.tagline)}</span>` : ''}${h.headline ? `<h1 class="headline">${headlineHtml(h.headline, h.highlight)}</h1>` : ''}${h.bio ? `<p class="bio">${escapeHtml(h.bio)}</p>` : ''}</div>
 ${featuredHtml ? `<div class="rise" style="animation-delay:.12s;display:flex;flex-direction:column;gap:8px">${featuredHtml}</div>` : ''}
-${gridHtml ? `<div class="rise" style="animation-delay:.22s;display:flex;flex-direction:column;gap:14px">${gridHtml}</div>` : ''}
+${gridHtml ? `<div class="rise" style="animation-delay:.22s;display:flex;flex-direction:column;gap:20px">${gridHtml}</div>` : ''}
 <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="foot" href="${footerUrl}">${escapeHtml(stripScheme(config.footerUrl || origin))}</a>
 </main>
