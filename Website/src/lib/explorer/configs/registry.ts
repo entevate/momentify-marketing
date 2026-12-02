@@ -53,6 +53,7 @@ import { BLANCHARD_TECHNICIAN_RECRUITING_CONFIG } from './blanchard-technician-r
 import { ALDRIDGE_CONFIG } from './aldridge';
 import { LGNOVA_CONFIG } from './lgnova';
 import { DASSAULT_CONFIG } from './dassault';
+import { LXG_DALLAS_CONFIG } from './lxg-dallas';
 // Phase 12 — `-mobile` companion files dropped. Form factor is now a
 // property of the moment (set at moment-creation time in Momentify
 // Web), not the template. Each prototype ships ONE canonical config.
@@ -101,6 +102,7 @@ export const PROTOTYPE_CONFIGS: Record<string, ExplorerConfig> = {
   'aldridge': ALDRIDGE_CONFIG,
   'lgnova': LGNOVA_CONFIG,
   'dassault': DASSAULT_CONFIG,
+  'lxg-dallas': LXG_DALLAS_CONFIG,
 };
 
 export interface PrototypeMetadata {

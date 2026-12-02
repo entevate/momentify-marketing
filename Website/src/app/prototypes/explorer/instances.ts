@@ -27,6 +27,18 @@ export interface ExplorerInstance {
 
 export const instances: ExplorerInstance[] = [
   {
+    slug: "lxg-dallas",
+    name: "LXG Dallas Explorer",
+    company: "LXG of Texas",
+    industry: "Event Services",
+    prototypeFile: "/explorer/lxg-dallas",
+    logo: "/brand/assets/lxg-dallas-icon.png",
+    gateLogo: "/brand/assets/lxg-dallas-gate.png",
+    accentColor: "#C10000",
+    createdAt: "2026-12-02",
+    password: "lxg-dallas2026",
+  },
+  {
     slug: "dassault",
     name: "Dassault Systèmes Explorer",
     company: "Dassault Systèmes",
