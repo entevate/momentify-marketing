@@ -17,6 +17,7 @@ import {
   relativeLuminance,
   SOCIAL_IDS,
   type LinkButton,
+  type LinkIcon,
   type LinkPageConfig,
   type SocialId,
 } from './link-page-types'
@@ -26,7 +27,7 @@ const DEFAULT_ACCENT = '#0CF4DF'
 const FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 // Optical-centering nudge for the built-in lockup only (not custom logos). '0' here:
 // Momentify's solid mark balances the wordmark, so the lockup is centered as-is.
-const LOGO_OPTICAL_DX = '-4%' // optical nudge left: wordmark-right lockup reads right-heavy when geometrically centered
+const LOGO_OPTICAL_DX = '0' // lockup is left-aligned in the top bar now, so no centering nudge
 
 /** Hand-written single-path social glyphs (no icon library — keeps the string pure). */
 const SOCIAL_SVG: Record<SocialId, string> = {
@@ -39,10 +40,31 @@ const SOCIAL_SVG: Record<SocialId, string> = {
     '<rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 014 0v4" fill="none"/>',
   youtube:
     '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/>',
+  website:
+    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/>',
+}
+
+/** Tile icons, drawn on the same 24px stroke grid as the socials. */
+const LINK_ICON_SVG: Record<LinkIcon, string> = {
+  link: '<path d="M7 17L17 7M9 7h8v8"/>',
+  calendar: '<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+  booth: '<path d="M3 9l1.5-5h15L21 9M4.5 9v11h15V9M9.5 20v-6h5v6M3 9h18"/>',
+  truck: '<path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  ticket: '<path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M13 6v12" stroke-dasharray="2 2.5"/>',
+  hire: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M15.5 11l2 2 4-4"/>',
+  building: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8.5 7.5h2M13.5 7.5h2M8.5 11.5h2M13.5 11.5h2M10 21v-4h4v4"/>',
+  gauge: '<path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+  doc: '<path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6"/>',
+}
+
+function linkIcon(id: LinkIcon | undefined, size: number): string {
+  const d = LINK_ICON_SVG[id && LINK_ICON_SVG[id] ? id : 'link']
+  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
 }
 
 function socialIcon(id: SocialId): string {
-  return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SOCIAL_SVG[id]}</svg>`
+  return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SOCIAL_SVG[id]}</svg>`
 }
 
 /** filled button: navy ink on light fills, white on dark — luminance-decided. */
@@ -50,27 +72,64 @@ function inkFor(fill: string): string {
   return relativeLuminance(fill) > 0.55 ? '#0b1020' : '#ffffff'
 }
 
-function buttonHtml(link: LinkButton, accent: string, hrefBase: string): string {
-  const href = `${hrefBase}/${encodeURIComponent(link.id)}`
-  const label = escapeHtml(link.label || 'Link')
-  const note = link.note ? `<span class="lb-note">${escapeHtml(link.note)}</span>` : ''
-  const featured = link.featured ? ' lb-featured' : ''
-  let style = ''
+/** Icon-chip fill: the link's pillar colour for 'filled', translucent for glass/ghost. */
+function chipStyle(link: LinkButton, accent: string): string {
   if (link.style === 'filled') {
     const fill = link.color || accent
-    style = `background:${escapeHtml(fill)};color:${inkFor(fill)};border:1px solid transparent;`
-  } else if (link.style === 'glass') {
-    style = 'background:rgba(255,255,255,0.10);color:#fff;border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);'
-  } else {
-    style = 'background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.55);'
+    return `background:${escapeHtml(fill)};color:${inkFor(fill)}`
   }
-  return `<a class="lb${featured}" href="${href}" style="${style}"><span class="lb-label">${label}</span>${note}</a>`
+  return 'background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.14)'
+}
+
+/** Featured link: the wide gradient card at the top. */
+function featuredCard(link: LinkButton, hrefBase: string): string {
+  const href = `${hrefBase}/${encodeURIComponent(link.id)}`
+  const note = link.note ? `<span class="t-note">${escapeHtml(link.note)}</span>` : ''
+  return `<a class="card demo" href="${href}"><span class="chip chip-grad">${linkIcon(link.icon || 'calendar', 18)}</span><span class="t-tx"><b>${escapeHtml(link.label || 'Link')}</b>${note}</span><span class="go">${linkIcon('link', 16)}</span></a>`
+}
+
+/** Grid tile: icon chip, title, one line. */
+function tileHtml(link: LinkButton, accent: string, hrefBase: string, wide: boolean): string {
+  const href = `${hrefBase}/${encodeURIComponent(link.id)}`
+  const note = link.note ? `<span class="t-note">${escapeHtml(link.note)}</span>` : ''
+  return `<a class="card tile${wide ? ' wide' : ''}" href="${href}"><span class="chip" style="${chipStyle(link, accent)}">${linkIcon(link.icon, 16)}</span><span class="t-tx"><b>${escapeHtml(link.label || 'Link')}</b>${note}</span><span class="go">${linkIcon('link', 13)}</span></a>`
+}
+
+/** Non-featured links grouped by section, in order of first appearance. */
+function sectionsHtml(links: LinkButton[], accent: string, hrefBase: string): string {
+  const order: string[] = []
+  const groups = new Map<string, LinkButton[]>()
+  for (const l of links) {
+    const key = (l.section || '').trim()
+    if (!groups.has(key)) { groups.set(key, []); order.push(key) }
+    groups.get(key)!.push(l)
+  }
+  return order
+    .map((key) => {
+      const items = groups.get(key)!
+      const odd = items.length % 2 === 1
+      const tiles = items.map((l, i) => tileHtml(l, accent, hrefBase, odd && i === items.length - 1)).join('')
+      const label = key ? `<div class="lab">${escapeHtml(key)}</div>` : ''
+      return `${label}<div class="grid">${tiles}</div>`
+    })
+    .join('')
+}
+
+/** Headline with one phrase drawn in the brand text gradient. */
+function headlineHtml(headline: string, highlight?: string): string {
+  const safe = escapeHtml(headline)
+  const hl = (highlight || '').trim()
+  if (!hl) return safe
+  const at = headline.indexOf(hl)
+  if (at < 0) return safe
+  return `${escapeHtml(headline.slice(0, at))}<em>${escapeHtml(hl)}</em>${escapeHtml(headline.slice(at + hl.length))}`
 }
 
 function backgroundLayer(config: LinkPageConfig, accent: string): string {
   if (!config.background?.enabled || !config.background.url) return ''
   const url = escapeHtml(normalizeUrl(config.background.url))
-  const scrim = `linear-gradient(105deg, rgba(7,11,18,0.94) 0%, rgba(7,11,18,0.78) 45%, ${hexToRgba(accent, 0.55)} 100%)`
+  void accent
+  const scrim = 'linear-gradient(180deg, rgba(6,19,65,0.30) 0%, rgba(6,19,65,0.12) 35%, rgba(6,19,65,0.55) 100%)'
   return (
     `<video class="bgv" autoplay muted loop playsinline preload="metadata"><source src="${url}"></video>` +
     `<div class="bgscrim" style="background:${scrim}"></div>`
@@ -127,11 +186,12 @@ export function renderLinkPageHtml(config: LinkPageConfig, opts: { origin: strin
   const h = config.header || { showLogo: true, headline: '', bio: '' }
 
   const links = (config.links || []).filter((l) => l.enabled)
-  const linksHtml = links.map((l) => buttonHtml(l, accent, hrefBase)).join('\n')
+  const featuredHtml = links.filter((l) => l.featured).map((l) => featuredCard(l, hrefBase)).join('')
+  const gridHtml = sectionsHtml(links.filter((l) => !l.featured), accent, hrefBase)
 
   const socials = config.socials || {}
   const socialRow = SOCIAL_IDS.filter((id) => (socials[id] || '').trim())
-    .map((id) => `<a class="soc" href="${hrefBase}/s_${id}" aria-label="${id}">${socialIcon(id)}</a>`)
+    .map((id) => `<a class="ib" href="${hrefBase}/s_${id}" aria-label="${id}">${socialIcon(id)}</a>`)
     .join('')
 
   const footerUrl = `${hrefBase}/footer`
@@ -144,11 +204,12 @@ export function renderLinkPageHtml(config: LinkPageConfig, opts: { origin: strin
   const avatar = h.avatarUrl
     ? `<img class="avatar" src="${escapeHtml(normalizeUrl(h.avatarUrl))}" alt="" loading="lazy">`
     : ''
-  const logoH = clampLogoSize(h.logoSize)
+  // The lockup sits in the top bar now, so it draws at ~60% of the configured size.
+  const logoH = Math.max(18, Math.round(clampLogoSize(h.logoSize) * 0.62))
   const logoInner = h.logoUrl
-    ? `<img class="logo-custom" src="${escapeHtml(normalizeUrl(h.logoUrl))}" alt="" style="height:${logoH}px;width:auto;max-width:80%;display:block"/>`
+    ? `<img class="logo-custom" src="${escapeHtml(normalizeUrl(h.logoUrl))}" alt="" style="height:${logoH}px;width:auto;max-width:60%;display:block"/>`
     : logoMark(accent, logoH)
-  const logo = h.showLogo ? `<div class="logowrap">${logoInner}</div>` : ''
+  const logo = h.showLogo ? `<div class="logowrap">${logoInner}</div>` : '<span></span>'
 
   const meta = [
     `<meta property="og:type" content="website"/>`,
@@ -169,50 +230,78 @@ export function renderLinkPageHtml(config: LinkPageConfig, opts: { origin: strin
 
   return `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="${GROUND}"/>
 <title>${title}</title>
 ${meta}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:${GROUND};color:#fff;font-family:${FONT};-webkit-font-smoothing:antialiased}
-body{min-height:100vh;position:relative;overflow-x:hidden}
+html{background:${GROUND}}
+/* body stays transparent: a body background would paint over the fixed bg video and glow (z-index <0) */
+body{background:transparent;color:#fff;font-family:${FONT};-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;position:relative;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 .bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .bgscrim{position:fixed;inset:0;z-index:-1}
-.glow{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 100% 100%, ${hexToRgba(accent, 0.4)} 0%, ${hexToRgba(accent, 0.15)} 30%, transparent 60%)}
-.wrap{max-width:480px;margin:0 auto;padding:34px 20px 56px;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative}
-.feat{width:100%;border-radius:16px;overflow:hidden;background:rgba(255,255,255,0.05);box-shadow:0 12px 40px rgba(0,0,0,0.45)}
-.feat video,.feat img{width:100%;display:block}
-.logowrap{display:flex;align-items:center;gap:9px;margin-top:4px}
+.glow{position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 50% at 0% 0%, rgba(0,187,165,0.30), transparent 60%),radial-gradient(80% 55% at 100% 100%, ${hexToRgba(accent, 0.28)}, transparent 62%)}
+.wrap{max-width:480px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px;position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logowrap{display:flex;align-items:center}
 .logo{flex:none}
-.wordmark{font-weight:700;letter-spacing:.16em;font-size:16px}
-.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.2)}
-.headline{font-weight:800;font-size:23px;text-align:center;letter-spacing:-.01em}
-.bio{font-size:14.5px;line-height:1.5;text-align:center;color:rgba(255,255,255,0.78);max-width:400px}
-.links{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:6px}
-.lb{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:15px 18px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .12s ease,filter .12s ease}
-.lb:hover{transform:translateY(-1px);filter:brightness(1.06)}
-.lb-featured{padding:22px 20px;font-size:18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
-.lb-note{font-weight:400;font-size:12.5px;opacity:0.82}
-.socials{display:flex;gap:18px;margin-top:16px;color:#fff}
-.soc{color:rgba(255,255,255,0.85);display:inline-flex}
-.soc:hover{color:#fff}
-.footer{margin-top:26px;font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,0.5);text-decoration:none}
-.footer:hover{color:rgba(255,255,255,0.8)}
-@media (prefers-reduced-motion: reduce){.bgv{display:none}}
+.icons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ib{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.88);transition:background .15s ease,border-color .15s ease}
+.ib:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.24)}
+.feat{width:100%;border-radius:14px;overflow:hidden;background:rgba(255,255,255,0.05);box-shadow:0 12px 40px rgba(0,0,0,0.45)}
+.feat video,.feat img{width:100%;display:block}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.2)}
+.hero{margin-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:500;color:#0CF4DF;padding:5px 10px;border-radius:999px;background:rgba(12,244,223,0.08);border:1px solid rgba(12,244,223,0.25)}
+.pill i{width:6px;height:6px;border-radius:50%;background:#0CF4DF;box-shadow:0 0 8px #0CF4DF}
+.headline{font-weight:500;font-size:clamp(22px,7.2vw,32px);line-height:1.1;letter-spacing:-0.025em;text-wrap:balance}
+.headline em{font-style:normal;background:linear-gradient(135deg,#0CF4DF,#254FE5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bio{font-weight:300;font-size:15px;line-height:1.55;color:rgba(255,255,255,0.68);text-wrap:pretty}
+.card{display:flex;border-radius:14px;background:rgba(10,24,72,0.55);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.card:hover{border-color:rgba(255,255,255,0.26);background:rgba(16,34,96,0.62);transform:translateY(-1px)}
+.card:focus-visible,.ib:focus-visible,.foot:focus-visible{outline:2px solid #0CF4DF;outline-offset:2px}
+.chip{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px}
+.chip-grad{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#00BBA5,#1A56DB);color:#fff}
+.t-tx{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.t-tx b{font-weight:500;font-size:14px;line-height:1.25;text-wrap:balance}
+.t-note{font-weight:300;font-size:12px;line-height:1.45;color:rgba(255,255,255,0.62);text-wrap:balance}
+.go{flex:none;color:rgba(255,255,255,0.45);display:inline-flex}
+.demo{align-items:center;gap:14px;padding:18px 16px;background:linear-gradient(135deg,rgba(0,187,165,0.28),rgba(26,86,219,0.32));border-color:rgba(12,244,223,0.35)}
+.demo .t-tx b{font-size:15px}
+.demo .go{color:rgba(255,255,255,0.75)}
+.lab{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#00BBA5;margin:10px 2px -6px}
+.lab::after{content:"";flex:1;height:1px;background:rgba(255,255,255,0.12)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;flex-direction:column;gap:14px;padding:16px 15px 17px}
+.tile .go{position:absolute;right:13px;top:16px}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center}
+.tile.wide .go{position:static}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:16px}
+.dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.25)}
+.dots i:first-child{width:14px;border-radius:3px;background:#0CF4DF}
+.foot{align-self:center;font-size:11.5px;letter-spacing:0.04em;color:rgba(255,255,255,0.5)}
+.foot:hover{color:rgba(255,255,255,0.85)}
+.rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion: reduce){.bgv{display:none}.rise{animation:none}.card:hover{transform:none}}
+@media (max-width:375px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.grid{gap:10px}.tile{padding:14px 12px 15px}.t-note{font-size:11.5px}}
+@media (max-width:329px){.grid{grid-template-columns:1fr}.tile.wide{flex-direction:column;align-items:flex-start}.tile.wide .go{position:absolute}}
 </style></head><body>
 ${config.background?.enabled && config.background.url ? backgroundLayer(config, accent) : `<div class="glow"></div>`}
-<div class="wrap">
+<main class="wrap">
+<div class="bar">${logo}${socialRow ? `<nav class="icons" aria-label="Social accounts">${socialRow}</nav>` : ''}</div>
 ${featuredEmbed(config)}
-${logo}
 ${avatar}
-${h.headline ? `<div class="headline">${escapeHtml(h.headline)}</div>` : ''}
-${h.bio ? `<div class="bio">${escapeHtml(h.bio)}</div>` : ''}
-<div class="links">${linksHtml}</div>
-${socialRow ? `<div class="socials">${socialRow}</div>` : ''}
-<a class="footer" href="${footerUrl}">${escapeHtml(stripScheme(config.footerUrl || origin))}</a>
-</div>
+<div class="hero rise">${h.tagline ? `<span class="pill"><i></i>${escapeHtml(h.tagline)}</span>` : ''}${h.headline ? `<h1 class="headline">${headlineHtml(h.headline, h.highlight)}</h1>` : ''}${h.bio ? `<p class="bio">${escapeHtml(h.bio)}</p>` : ''}</div>
+${featuredHtml ? `<div class="rise" style="animation-delay:.12s;display:flex;flex-direction:column;gap:8px">${featuredHtml}</div>` : ''}
+${gridHtml ? `<div class="rise" style="animation-delay:.22s;display:flex;flex-direction:column;gap:20px">${gridHtml}</div>` : ''}
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="foot" href="${footerUrl}">${escapeHtml(stripScheme(config.footerUrl || origin))}</a>
+</main>
 ${opts.beacon ? beaconScript() : ''}
 </body></html>`
 }
