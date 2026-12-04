@@ -27,6 +27,18 @@ export interface ExplorerInstance {
 
 export const instances: ExplorerInstance[] = [
   {
+    slug: "frisco-chamber",
+    name: "Frisco Chamber Explorer",
+    company: "Frisco Chamber",
+    industry: "Government",
+    prototypeFile: "/explorer/frisco-chamber",
+    logo: "/brand/assets/frisco-chamber-icon.png",
+    gateLogo: "/brand/assets/frisco-chamber-gate.png",
+    accentColor: "#DC2129",
+    createdAt: "2026-12-04",
+    password: "frisco-chamber2026",
+  },
+  {
     slug: "lxg-dallas",
     name: "LXG Dallas Explorer",
     company: "LXG of Texas",
