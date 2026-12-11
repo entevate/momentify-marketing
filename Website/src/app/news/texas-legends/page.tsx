@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     description: DEK,
     url: URL,
     type: "article",
-    images: [{ url: "/press/texas-legends/og.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/press/texas-legends/share-card.jpg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: HEADLINE,
     description: DEK,
-    images: ["/press/texas-legends/og.jpg"],
+    images: ["/press/texas-legends/share-card.jpg"],
   },
 };
 
@@ -35,7 +35,7 @@ const jsonLd = {
   description: DEK,
   datePublished: "2026-12-11",
   url: URL,
-  image: ["https://momentifyapp.com/press/texas-legends/og.jpg"],
+  image: ["https://momentifyapp.com/press/texas-legends/share-card.jpg"],
   author: { "@type": "Organization", name: "Momentify" },
   publisher: {
     "@type": "Organization",
