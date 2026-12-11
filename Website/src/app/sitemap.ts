@@ -31,6 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/case-studies/distributech", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/case-studies/global-dealer-learning", priority: 0.8, changeFrequency: "monthly" as const },
 
+    // News
+    { path: "/news/texas-legends", priority: 0.7, changeFrequency: "monthly" as const },
+
     // Platform
     { path: "/platform/how-it-works", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/platform/integrations", priority: 0.7, changeFrequency: "monthly" as const },
