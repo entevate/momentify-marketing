@@ -217,8 +217,8 @@ export default function TexasLegendsNewsPage() {
       {/* Release */}
       <article className="mx-auto max-w-3xl px-6 lg:px-0" style={{ padding: "64px 24px 24px" }}>
         <figure style={{ margin: "0 0 36px" }}>
-          <img src="/press/texas-legends/concourse-sign.jpg" alt="A fan scans a Party Plaza sign on the concourse" style={{ width: "100%", borderRadius: "14px" }} />
-          <figcaption style={caption}>A fan scans a Party Plaza sign on the concourse. Concept rendering.</figcaption>
+          <img src="/press/texas-legends/party-plaza-hightop.jpg" alt="Fans at a Party Plaza high-top with a scan-for-your-photo sticker" style={{ width: "100%", borderRadius: "14px" }} />
+          <figcaption style={caption}>Scan-for-your-photo stickers on the Party Plaza high-tops. Concept rendering.</figcaption>
         </figure>
 
         <p style={p}>
@@ -285,11 +285,6 @@ export default function TexasLegendsNewsPage() {
           moments worth keeping. Now every fan gets to take theirs home, and the Legends get to know the people who make all
           that noise.&rdquo;
         </Quote>
-
-        <figure style={{ margin: "36px 0" }}>
-          <img src="/press/texas-legends/party-plaza-hightop.jpg" alt="Scan-for-your-photo stickers on the Party Plaza high-tops" style={{ width: "100%", borderRadius: "14px" }} />
-          <figcaption style={caption}>Scan-for-your-photo stickers on the Party Plaza high-tops. Concept rendering.</figcaption>
-        </figure>
 
         <h2 style={{ ...h2, fontSize: "15px", letterSpacing: "0.12em", textTransform: "uppercase" }}>About the Texas Legends</h2>
         <p style={p}>

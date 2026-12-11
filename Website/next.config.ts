@@ -11,7 +11,7 @@ const VIDEOS = "https://xedoksge1hfgxtza.public.blob.vercel-storage.com/videos";
 const MEDIA_REDIRECTS = [
   { source: "/media/legends-partnership.mp4", destination: `${VIDEOS}/momentify/texas-legends-partnership-6c71f1d3-16x9.mp4` },
   { source: "/media/legends-partnership-vertical.mp4", destination: `${VIDEOS}/momentify/texas-legends-partnership-6c71f1d3-9x16.mp4` },
-  { source: "/media/legends-partnership-thumbnail.jpg", destination: `${VIDEOS}/momentify/texas-legends-partnership-2da2f552-thumbnail.jpg` },
+  { source: "/media/legends-partnership-thumbnail.jpg", destination: "/press/texas-legends/video-thumbnail.jpg" },
   { source: "/media/legends-partnership-vertical-cover.jpg", destination: `${VIDEOS}/momentify/texas-legends-partnership-2da2f552-9x16-cover.jpg` },
   { source: "/media/legends-press-release.pdf", destination: "/press/texas-legends-momentify-press-release.pdf" },
 ];
