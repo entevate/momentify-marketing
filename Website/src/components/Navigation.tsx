@@ -20,8 +20,8 @@ const platformLinks = [
 
 const ICON_COLOR = "rgba(6,19,65,0.45)";
 
-/** Web app sign-in */
-const APP_LOGIN_URL = "https://web.momentifyapp.com/";
+/** Web app sign-in. /login sends signed-in users to the dashboard and everyone else to the sign-in page. */
+const APP_LOGIN_URL = "https://mymomentify.com/login";
 
 const platformIcons: Record<string, React.ReactNode> = {
   workflow: (
