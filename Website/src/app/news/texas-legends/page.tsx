@@ -6,7 +6,7 @@ const URL = "https://momentifyapp.com/news/texas-legends";
 const HEADLINE =
   "Texas Legends and Momentify Team Up to Put Every Fan in the Moment at Fifth Third Arena";
 const DEK =
-  "This 2026-27 season, fans at Fifth Third Arena will be able to scan, snap and share a Legends-branded photo, see it live in the arena, and get it by text and email before they're back in their seats.";
+  "This 2026-27 season, fans at Fifth Third Arena will be able to scan, snap and share a Legends-branded photo, get it by text and email before they're back in their seats, and get a chance to see it on the video board.";
 const PDF = "/press/texas-legends-momentify-press-release.pdf";
 
 export const metadata: Metadata = {
@@ -48,7 +48,7 @@ const STEPS = [
   { label: "Scan", body: "Legends-branded codes on concourse pillars, Party Plaza high-tops, suite TVs and the video board. Every zone has its own gallery." },
   { label: "Snap", body: "Take a photo or pick one from the camera roll, framed in Legends branding." },
   { label: "Share", body: "A few taps and it's done, so fans are back to the game fast." },
-  { label: "Big screen", body: "Shared photos appear live in the arena on the video board and digital panels." },
+  { label: "Big screen", body: "Fans get a chance to see their photo on the video board." },
   { label: "Delivered", body: "Every fan gets their photo by text and email to keep and post." },
 ];
 
@@ -281,9 +281,7 @@ export default function TexasLegendsNewsPage() {
 
         <Quote who="Jake Hamann, President & CEO, Momentify">
           &ldquo;We&apos;re thrilled to be partnering with the Texas Legends. This is an organization that puts its fans
-          first, and Fifth Third Arena on game night is exactly what we built Momentify for: a packed, loud building full of
-          moments worth keeping. Now every fan gets to take theirs home, and the Legends get to know the people who make all
-          that noise.&rdquo;
+          first, and game night at Fifth Third Arena is full of moments worth keeping. That&apos;s exactly what we built Momentify for. Now every fan gets to take theirs home, and the Legends get to know the fans who make every game night what it is.&rdquo;
         </Quote>
 
         <h2 style={{ ...h2, fontSize: "15px", letterSpacing: "0.12em", textTransform: "uppercase" }}>About the Texas Legends</h2>
