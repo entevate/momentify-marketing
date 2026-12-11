@@ -27,6 +27,18 @@ export interface ExplorerInstance {
 
 export const instances: ExplorerInstance[] = [
   {
+    slug: "atxtpb2026",
+    name: "ATX Tech PB Explorer",
+    company: "ATX Tech Prayer Breakfast",
+    industry: "Event Services",
+    prototypeFile: "/explorer/atxtpb2026",
+    logo: "/brand/assets/atxtpb2026-icon.png",
+    gateLogo: "/brand/assets/atxtpb2026-gate.png",
+    accentColor: "#A53235",
+    createdAt: "2026-12-11",
+    password: "atxtpb2026",
+  },
+  {
     slug: "frisco-chamber",
     name: "Frisco Chamber Explorer",
     company: "Frisco Chamber",

@@ -55,6 +55,7 @@ import { LGNOVA_CONFIG } from './lgnova';
 import { DASSAULT_CONFIG } from './dassault';
 import { LXG_DALLAS_CONFIG } from './lxg-dallas';
 import { FRISCO_CHAMBER_CONFIG } from './frisco-chamber';
+import { ATXTPB2026_CONFIG } from './atxtpb2026';
 // Phase 12 — `-mobile` companion files dropped. Form factor is now a
 // property of the moment (set at moment-creation time in Momentify
 // Web), not the template. Each prototype ships ONE canonical config.
@@ -105,6 +106,7 @@ export const PROTOTYPE_CONFIGS: Record<string, ExplorerConfig> = {
   'dassault': DASSAULT_CONFIG,
   'lxg-dallas': LXG_DALLAS_CONFIG,
   'frisco-chamber': FRISCO_CHAMBER_CONFIG,
+  'atxtpb2026': ATXTPB2026_CONFIG,
 };
 
 export interface PrototypeMetadata {
