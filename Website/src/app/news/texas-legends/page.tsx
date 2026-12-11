@@ -309,17 +309,21 @@ export default function TexasLegendsNewsPage() {
 
         <h2 style={{ ...h2, fontSize: "15px", letterSpacing: "0.12em", textTransform: "uppercase" }}>Media contacts</h2>
         <div className="grid gap-6 sm:grid-cols-2" style={{ marginBottom: "40px" }}>
-          <p style={{ ...p, marginBottom: 0, fontSize: "15px" }}>
+          <p style={{ ...p, marginBottom: 0, fontSize: "15px", whiteSpace: "nowrap" }}>
             <b style={{ fontWeight: 500, color: ink }}>Texas Legends</b>
             <br />
-            Andrea Wright, Vice President of Business Development
+            Andrea Wright
+            <br />
+            Vice President of Business Development
             <br />
             <a href="mailto:awright@texlegends.com" style={{ color: "#1A56DB" }}>awright@texlegends.com</a>
           </p>
-          <p style={{ ...p, marginBottom: 0, fontSize: "15px" }}>
+          <p style={{ ...p, marginBottom: 0, fontSize: "15px", whiteSpace: "nowrap" }}>
             <b style={{ fontWeight: 500, color: ink }}>Momentify / Entevate</b>
             <br />
-            Jake Hamann, President &amp; CEO
+            Jake Hamann
+            <br />
+            President &amp; CEO
             <br />
             <a href="mailto:jake@entevate.com" style={{ color: "#1A56DB" }}>jake@entevate.com</a>
           </p>
