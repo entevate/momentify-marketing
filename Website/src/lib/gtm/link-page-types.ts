@@ -27,12 +27,23 @@ export interface LinkButton {
   color?: string
   /** large emphasized card treatment */
   featured?: boolean
+  /** icon chip on the tile (curated set, see LINK_ICONS); absent = arrow */
+  icon?: LinkIcon
+  /** group label the tile sits under ("Solutions", "Learn more"); blank = ungrouped */
+  section?: string
   /** off = hidden, value kept (toggle-keeps-value house pattern) */
   enabled: boolean
 }
 
-export type SocialId = 'instagram' | 'x' | 'facebook' | 'linkedin' | 'youtube'
-export const SOCIAL_IDS: SocialId[] = ['instagram', 'x', 'facebook', 'linkedin', 'youtube']
+export type SocialId = 'instagram' | 'x' | 'facebook' | 'linkedin' | 'youtube' | 'website'
+export const SOCIAL_IDS: SocialId[] = ['instagram', 'x', 'facebook', 'linkedin', 'youtube', 'website']
+
+/** Curated tile icons (hand-drawn paths live in render-link-page.ts; no icon library). */
+export const LINK_ICONS = ['link', 'calendar', 'booth', 'truck', 'ticket', 'hire', 'building', 'gauge', 'play', 'doc'] as const
+export type LinkIcon = (typeof LINK_ICONS)[number]
+export function isLinkIcon(v: unknown): v is LinkIcon {
+  return typeof v === 'string' && (LINK_ICONS as readonly string[]).includes(v)
+}
 
 export interface LinkPageConfig {
   header: {
@@ -44,6 +55,10 @@ export interface LinkPageConfig {
     avatarUrl?: string
     headline: string
     bio: string
+    /** short status pill above the headline (platform style); blank hides it */
+    tagline?: string
+    /** a phrase inside the headline drawn in the brand text gradient */
+    highlight?: string
   }
   accent: string
   /** muted looping bg video (media URL) */
@@ -95,7 +110,7 @@ export const LINKPAGE_CLICKEVENTS_KEY = 'gtm:linkpage:clickevents' // LIST of Li
 export const LINKPAGE_CLICKEVENTS_MAX = 2000
 
 /* ---- Validation caps (enforced in the authed POST) ---- */
-export const CAPS = { headline: 120, bio: 400, label: 60, note: 80, links: 20, viewers: 5000, viewEvents: 500 } as const
+export const CAPS = { headline: 120, bio: 400, label: 60, note: 80, links: 20, viewers: 5000, viewEvents: 500, tagline: 80, section: 40 } as const
 
 /** Logo height bounds (px) and the shared default. */
 export const LOGO_SIZE = { min: 16, max: 160, default: 40 } as const
@@ -132,6 +147,8 @@ export function normalizeUrl(raw: string): string {
   const s = String(raw ?? '').trim()
   if (!s) return ''
   if (/^(https?:|mailto:|tel:)/i.test(s)) return s
+  // same-site path (e.g. the bundled background video): keep it relative
+  if (/^\/(?!\/)/.test(s)) return s
   return 'https://' + s.replace(/^\/+/, '')
 }
 

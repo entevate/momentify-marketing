@@ -26,7 +26,7 @@ import {
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const ID_RE = /^(lb_[a-z0-9]{1,40}|s_(?:instagram|x|facebook|linkedin|youtube)|footer)$/
+const ID_RE = /^(lb_[a-z0-9]{1,40}|s_(?:instagram|x|facebook|linkedin|youtube|website)|footer)$/
 
 async function readConfig(): Promise<LinkPageConfig | null> {
   const raw = await kv.get(LINKPAGE_CONFIG_KEY)

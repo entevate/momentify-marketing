@@ -18,6 +18,7 @@ import {
   CAPS,
   clampLogoSize,
   isHexColor,
+  isLinkIcon,
   LINKPAGE_CLICKS_BYDAY_KEY,
   LINKPAGE_CLICKS_KEY,
   LINKPAGE_CONFIG_KEY,
@@ -128,6 +129,9 @@ function normalizeLink(raw: Partial<LinkButton>): LinkButton {
   const note = str(raw.note, CAPS.note)
   if (note) link.note = note
   if (raw.featured === true) link.featured = true
+  if (isLinkIcon(raw.icon)) link.icon = raw.icon
+  const section = str(raw.section, CAPS.section)
+  if (section) link.section = section
   if (typeof raw.color === 'string' && isHexColor(raw.color)) link.color = raw.color.startsWith('#') ? raw.color : `#${raw.color}`
   return link
 }
@@ -152,6 +156,8 @@ function normalizeConfig(body: Partial<LinkPageConfig>, existing: LinkPageConfig
     avatarUrl: str(bh.avatarUrl, 600) || undefined,
     headline: str(bh.headline, CAPS.headline),
     bio: str(bh.bio, CAPS.bio),
+    tagline: str(bh.tagline, CAPS.tagline) || undefined,
+    highlight: str(bh.highlight, CAPS.headline) || undefined,
   }
 
   const bg = body.background

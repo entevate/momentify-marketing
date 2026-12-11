@@ -13,10 +13,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { renderLinkPageHtml } from '@/lib/gtm/render-link-page'
 import { MOBILE_BAR_H } from '@/lib/gtm/mobile'
 import {
+  LINK_ICONS,
   LOGO_SIZE,
   newLinkId,
   SOCIAL_IDS,
   type LinkButton,
+  type LinkIcon,
   type LinkPageConfig,
   type SocialId,
 } from '@/lib/gtm/link-page-types'
@@ -25,7 +27,8 @@ const ACCENT_CSS = 'var(--gtm-accent)'   // inline styles only
 const ACCENT = '#0CF4DF'                 // DATA: defaultConfig() accent; must match the link-page route's fallback
 const INK = 'var(--gtm-text-primary)'
 // Solution accents (design-tokens.json color.solution) — brand, never normalized.
-const PILLAR_SWATCHES = ['#0CF4DF', '#9B5FE8', '#F2B33D', '#5FD9C2']
+// cyan, then Trade Shows, Field Sales, Venues & Events, Technical Recruiting, Facilities (Platform.tsx)
+const PILLAR_SWATCHES = ['#0CF4DF', '#6B21D4', '#F2B33D', '#F25E3D', '#5FD9C2', '#3A2073']
 
 const SOCIAL_LABELS: Record<SocialId, string> = {
   instagram: 'Instagram',
@@ -33,6 +36,12 @@ const SOCIAL_LABELS: Record<SocialId, string> = {
   facebook: 'Facebook',
   linkedin: 'LinkedIn',
   youtube: 'YouTube',
+  website: 'Website',
+}
+
+const ICON_LABELS: Record<LinkIcon, string> = {
+  link: 'Arrow', calendar: 'Calendar', booth: 'Booth', truck: 'Truck', ticket: 'Ticket',
+  hire: 'Person', building: 'Building', gauge: 'Gauge', play: 'Play', doc: 'Document',
 }
 
 const card: React.CSSProperties = {
@@ -165,7 +174,9 @@ export default function LinkInBioBuilder() {
               </>
             )}
             <Field l="Avatar image URL"><input style={input} value={config.header.avatarUrl ?? ''} onChange={(e) => patchHeader({ avatarUrl: e.target.value })} placeholder="https://…" /></Field>
+            <Field l="Status pill (optional)"><input style={input} maxLength={80} value={config.header.tagline ?? ''} onChange={(e) => patchHeader({ tagline: e.target.value })} placeholder="The operating system for in-person engagement" /></Field>
             <Field l="Headline"><input style={input} maxLength={120} value={config.header.headline} onChange={(e) => patchHeader({ headline: e.target.value })} placeholder="Your name or brand" /></Field>
+            <Field l="Highlighted phrase in the headline (optional)"><input style={input} maxLength={120} value={config.header.highlight ?? ''} onChange={(e) => patchHeader({ highlight: e.target.value })} placeholder="kept." /></Field>
             <Field l="Bio"><textarea style={{ ...input, resize: 'vertical' }} rows={2} maxLength={400} value={config.header.bio} onChange={(e) => patchHeader({ bio: e.target.value })} placeholder="One line about you" /></Field>
           </Card>
 
@@ -190,7 +201,13 @@ export default function LinkInBioBuilder() {
                   </div>
                   <input style={{ ...input, marginBottom: 6 }} maxLength={60} value={l.label} onChange={(e) => patchLink(i, { label: e.target.value })} placeholder="Label" />
                   <input style={{ ...input, marginBottom: 6 }} value={l.url} onChange={(e) => patchLink(i, { url: e.target.value })} placeholder="https://…" />
-                  <input style={{ ...input, marginBottom: 8 }} maxLength={80} value={l.note ?? ''} onChange={(e) => patchLink(i, { note: e.target.value })} placeholder="Subtitle (optional)" />
+                  <input style={{ ...input, marginBottom: 6 }} maxLength={80} value={l.note ?? ''} onChange={(e) => patchLink(i, { note: e.target.value })} placeholder="Subtitle (optional)" />
+                  <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
+                    <input style={{ ...input, flex: 1 }} maxLength={40} value={l.section ?? ''} onChange={(e) => patchLink(i, { section: e.target.value })} placeholder="Section (e.g. Solutions)" aria-label="Section" />
+                    <select style={{ ...input, width: 130 }} value={l.icon ?? 'link'} onChange={(e) => patchLink(i, { icon: e.target.value as LinkIcon })} aria-label="Icon">
+                      {LINK_ICONS.map((id) => <option key={id} value={id}>{ICON_LABELS[id]}</option>)}
+                    </select>
+                  </div>
                   <StyleSwatches link={l} onPick={(p) => patchLink(i, p)} />
                 </div>
               ))}
